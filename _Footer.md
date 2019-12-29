@@ -1,1 +1,1 @@
-[Wiki index](https://github.com/plan-player-analytics/Plan/wiki)
+[[Wiki首页|Home]]
