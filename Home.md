@@ -30,4 +30,4 @@ Plan的文档,例子以及使用教程都在这里!
 ### 升级时的迁移指南
 
 - [[从4.x.x升级到5.0的指南|Migration guide from Version 4.x.x to Version 5.0]]
-- [从3.x.x升级到4.0.0的指南](https://github.com/plan-player-analytics/Plan/wiki/4.0.0-Set-Up-after-3.6.4)
+- [从3.x.x升级到4.0.0的指南](https://github.com/Complex-Studio/Plan-Wiki-Chinese/wiki/4.0.0-Set-Up-after-3.6.4)
