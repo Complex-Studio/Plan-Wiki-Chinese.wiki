@@ -20,7 +20,7 @@ Plan的文档,例子以及使用教程都在这里!
 - [[Bukkit上的配置指南|Bukkit Configuration]]
 - [[Bungee上的配置指南|Bungee Configuration]]
 - [[为网页配置SSL证书(HTTPS)|SSL Certificate (HTTPS) Set-Up]]
-- [命令与权限|Commands & Permissions](https://github.com/Rsl1122/Plan-PlayerAnalytics/wiki/Commands-%26-Permissions)
+- [命令与权限|Commands & Permissions](https://github.com/Complex-Studio/Plan-Wiki-Chinese/wiki/Commands-%26-Permissions)
 ### 自定义
 - [[语言本地化|Localization]]
 - [[主题|Themes]]
