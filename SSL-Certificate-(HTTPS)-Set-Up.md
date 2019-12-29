@@ -1,0 +1,156 @@
+![Plan Header](http://puu.sh/AXSg7/5f2f78c06c.jpg)
+# SSL Certificate (HTTPS) Set-Up
+
+This tutorial attempts to guide you through setting up HTTPS on Plan.  
+
+**Benefits**: Secure transmission of data & User login is enabled
+
+### Table of Contents
+
+- Obtain Certificate from Let's Encrypt
+- Create a PKCS12 (.p12) file
+  - From .pem format
+  - From .crt format (Alternative)
+- Config settings
+- Registering users after HTTPS
+- If behind a Proxy (Nginx, Apache)
+- If unable to obtain a certificate
+  - Green Lock with CloudFlare
+
+# Obtain Certificate from Let's Encrypt
+
+Let's Encrypt is a free certificate authority that allows you to get a certificate for you domain easily.
+
+You need a domain (eg `example.com`).
+
+You can follow their guide here to obtain `.pem` certificate files:  
+https://letsencrypt.org/getting-started/
+
+# Creating PKCS12 from Certificate files
+
+You will need to have OpenSSL installed. 
+
+- Most linux distros ship with openssl installed.
+- [OpenSSL Windows installation tutorial](https://www.osradar.com/install-openssl-windows/)
+
+## From .pem into PKCS12 format (.p12):
+
+Create the .p12 file first 
+`touch /etc/letsencrypt/live/<domain>/pkcs.p12 `
+
+> **FTP Client users**:  
+Creating a new file on a FTP client may create a new text file, which will cause the pkcs12 command to fail!
+
+```
+> openssl pkcs12 -export \
+-in /etc/letsencrypt/live/<domain>/fullchain.pem \
+-inkey /etc/letsencrypt/live/<domain>/privkey.pem \
+-out /etc/letsencrypt/live/<domain>/pkcs.p12 \
+-name <alias> \
+-passout pass:<keypassword> \
+-passin pass:<storepassword>
+```
+
+- `alias` is required by java so that it can get the correct certificate. A single word with only lowercase letters is recommended.
+
+<details>
+<summary>If you get 'keystore password was incorrect' error</summary>
+
+> Try the above command without -passout and -passin parameters and enter the passwords manually.
+
+</details>
+
+You're all set, now just set the config settings for Plan to the values you used. :)
+
+## From .crt and .key into PKCS12 format (.p12) (Alternative) 
+
+<details>
+<summary>Click to open</summary>
+
+```
+> openssl pkcs12 -export \
+-in my.crt \
+-inkey my.key \
+-name <alias> \
+-out pkcs.p12
+```
+
+</details>
+
+# Configuration Settings:
+
+- Place the `.p12` file in the /plugins/Plan/ folder or specify the full path to the file.
+
+Config.Setting | Description
+------------------- | ---------------
+SSL_certificate.KeyStore_path| Filename in /plugins/Plan/ folder or the absolute path to the file if the certificate is placed elsewhere.
+SSL_certificate.Key_pass| The password of the certificate
+SSL_certificate.Store_pass| The password of the keystore
+SSL_certificate.Alias | The alias of the keystore
+
+# Registering users after HTTPS is enabled
+
+To access the web page after enabling HTTPS, you need a Web user.
+
+Web users are registered via `/plan(bungee) web register`-command (Alias `/plan register`)
+
+What pages you can access depends on the permission level of the user.
+All players can register a user in game - their level depends on their permissions.
+Web users can also be registered for others when a player has `plan.webmanage` permission.
+
+Level | Can access | When registering in game
+-- | -- | --
+0 | Every page | Requires `plan.analyze` permission or 0 as command argument
+1 | /players page and /player/name pages | Requires `plan.inspect.other` permission or 1 as command argument
+2 | /player/webusername page | Requires `plan.inspect.base` permisison or 2 as command argument
+100 | nothing | If player has no permissions they are given this level
+
+# If behind a Proxy
+
+If you are running Plan behind a proxy like Nginx or Apache, and would like to use their HTTPS instead, you can!
+
+You need to set `Certificate.KeyStore_path` to `proxy` and Plan will run HTTP, but serve all links and requests like it would be running HTTPS.
+
+> **HOX**  
+> Make sure that Plan `Alternative_IP` points to your Proxy, and that the proxy points to the Plan webserver.
+>
+> If you enable proxy mode and *are not* running behind a proxy, Plan will likely serve you `403 Forbidden` every time you try to access the page.
+
+# If you’re unable to obtain a certificate
+
+If you do not have a domain for certificate registration, or can not create a self signed one, Plan.jar contains a self signed RSA 2048 certificate that can be used.
+
+Open Plan.jar in any archive manager (Like WinRAR) and drop the PlanCert.jks file in the /plugins/Plan/ folder.
+Set the config settings as follows so that the Certificate works.
+
+Config.Setting | Value
+------------------- | ---------------
+SSL_certificate.KeyStore_path| PlanCert.jks
+SSL_certificate.Key_pass| MnD3bU5HpmPXag0e
+SSL_certificate.Store_pass| wDwwf663NLTm73gL
+SSL_certificate.Alias| DefaultPlanCert
+
+Self signed certificates cause browsers to display security warning:  
+![Certificate Warning](http://puu.sh/wY5Gs/91883c1ced.jpg)
+
+You can ignore this warning. [“Dangers” of self signed certificates, Article](https://www.globalsign.com/en/ssl-information-center/dangers-self-signed-certificates/)  
+The warning can be ignored by clicking "Advanced" -> "Continue anyway"
+
+## Displaying a Green HTTPS Lock with Cloudflare
+
+Requirements:
+- A cloudflare account
+- A domain with full access
+
+If you wish to bypass the security warning (not seeing that the connection isn’t private), you can use [Cloudflare](https://www.cloudflare.com)
+
+- Connect your domain to Cloudflare
+- Add a DNS record of the type “A” which points to your Server IP
+- Go to “Crypto” -> “SSL” and set the option to “Flexible”
+
+It is recommend to activate “Automatic HTTPS Rewrites” under “Crypto” to be able to use http://LINK.TLD as well.
+This removes the need to write “https://” at the beginning of the address.
+
+**What does this do?**  
+Cloudflare will serve as a layer between your server and the browser.
+If you're using a self signed certificate, all traffic is encrypted. If no certificate is used the connection between the server and Cloudflare is unencrypted.

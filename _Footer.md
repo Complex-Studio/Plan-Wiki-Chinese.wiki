@@ -1,0 +1,1 @@
+[Wiki index](https://github.com/plan-player-analytics/Plan/wiki)

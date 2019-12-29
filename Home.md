@@ -1,1 +1,32 @@
-Welcome to the Plan-Wiki-Chinese wiki!
+# ![Plan Header](http://puu.sh/AXSg7/5f2f78c06c.jpg)
+
+Here you can find the documentation, examples and tutorials about the usage of Plan.
+
+## Documentation
+- [Javadocs](https://plan-player-analytics.github.io/Plan/)
+- [[API|APIv5]]
+- [[Database Schema]]
+- [[Possible GDPR Privacy Policy section]]
+- [[Contributing to the Project|Contribution Guidelines]]
+  - [[Project Setup]]
+  - [[Project Architecture]]
+  - [[Architectural Decision Records]]
+
+## Tutorials
+### Configuration
+- [[Bukkit/Sponge Set-Up|Bukkit Set-Up]]
+- [[Bungee Set-Up]]
+- [[Bukkit Configuration]]
+- [[Bungee Configuration]]
+- [[SSL Certificate (HTTPS) Set-Up]]
+- [Commands & Permissions](https://github.com/Rsl1122/Plan-PlayerAnalytics/wiki/Commands-%26-Permissions)
+### Customization
+- [[Localization]]
+- [[Themes]]
+- [[Html Customization]]
+- [[External WebServer Use]]
+
+### Migration
+
+- [[Migration guide from Version 4.x.x to Version 5.0]]
+- [Migration guide from Version 3.x.x to Version 4.0.0](https://github.com/plan-player-analytics/Plan/wiki/4.0.0-Set-Up-after-3.6.4)
